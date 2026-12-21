@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trạm Kỹ năng (Skill Station) – Trường Đại học Giáo dục</title>
+<meta name="claude:search" content="Trang web giới thiệu dự án Trạm Kỹ năng (Skill Station) của Khoa Quản trị chất lượng: các trạm giao tiếp, tư duy phản biện, giải quyết tình huống, lịch chu kỳ 30 phút, đăng ký ca mô phỏng, dự toán, rủi ro và bản chạy thử có chấm rubric, đồng hồ và hồ sơ năng lực cá nhân. Giao diện sáng tối, dùng được trên điện thoại.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f2f6f8;--card:#fff;--ink:#14232b;--mute:#5a6b75;--line:#d3dde3;--pri:#0f5c6e;--pri-ink:#fff;--acc:#c9770f;--ok:#1d7a46;--bad:#b3392c;--soft:#e3eef2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a20;--card:#17262e;--ink:#e6eef2;--mute:#9db0ba;--line:#2b414c;--pri:#4fb3c8;--pri-ink:#06222a;--acc:#f0b05a;--ok:#5fcf8f;--bad:#f08a7e;--soft:#1f3641;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a20;--card:#17262e;--ink:#e6eef2;--mute:#9db0ba;--line:#2b414c;--pri:#4fb3c8;--pri-ink:#06222a;--acc:#f0b05a;--ok:#5fcf8f;--bad:#f08a7e;--soft:#1f3641;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif}
+main,.w{max-width:960px;margin:0 auto;padding:16px 16px 24px}
+.nav{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;padding:12px 16px;max-width:960px;margin:0 auto}
+.nav b{margin-right:auto}.nav a{color:var(--ink);text-decoration:none;font-size:.9rem;padding:6px 0}.nav a:hover{color:var(--pri);text-decoration:underline}
+.hero{background:var(--pri);color:var(--pri-ink);padding:40px 16px}.hero .w{padding:0}
+.hero h1{font-size:2rem;margin:0 0 8px}.hero p{font-size:1.05rem;max-width:620px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.chips span{border:1px solid currentColor;border-radius:999px;padding:4px 12px;font-size:.88rem}
+.btn{display:inline-block;text-decoration:none;border-radius:8px;padding:11px 18px;font-weight:600;margin:4px 8px 4px 0;background:var(--pri-ink);color:var(--pri)}
+.btn.o{background:transparent;color:var(--pri-ink);border:1px solid var(--pri-ink)}
+.sec h2{font-size:1.4rem;margin:8px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.grid .card{margin:0}.grid h3{margin:0 0 4px;font-size:1.02rem}
+.kk{font-size:2rem;font-weight:700;color:var(--pri)}
+select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 16px;text-align:center;color:var(--mute);font-size:.9rem}
+.tw{overflow-x:auto}
+h1{font-size:1.45rem;line-height:1.25;margin:8px 0 4px}
+h2{font-size:1.15rem;margin:0 0 8px}
+p{margin:6px 0}.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+.track{display:flex;gap:6px;margin:14px 0}
+.track div{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.track .on{background:var(--pri)}.track .now{background:var(--acc)}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--pri);background:var(--pri);color:var(--pri-ink);padding:10px 16px;min-height:44px}
+button.ghost{background:transparent;color:var(--pri)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.scn{background:var(--soft);border-left:4px solid var(--pri);padding:10px 12px;border-radius:6px}
+.clock{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);width:0}
+.over{color:var(--bad)}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:8px 12px}
+legend{font-weight:600;padding:0 6px}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lv label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:.84rem;cursor:pointer;min-height:44px}
+.lv input{position:absolute;opacity:0}
+.lv label:has(input:checked){background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.lv label:has(input:focus-visible){outline:3px solid var(--acc)}
+@media (max-width:520px){.lv{grid-template-columns:1fr 1fr}}
+textarea,input[type=text]{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.tag{display:inline-block;background:var(--soft);border-radius:6px;padding:2px 8px;font-size:.85rem}
+svg{max-width:100%;height:auto}
+.hide{display:none}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Điều hướng"><b>Trạm Kỹ năng</b><a href="#van-de">Vấn đề</a><a href="#cac-tram">Các trạm</a><a href="#lich">Lịch trình</a><a href="#dang-ky">Đăng ký</a><a href="#du-toan">Dự toán</a><a href="#rui-ro">Rủi ro</a><a href="#demo">Chạy thử</a></nav>
+<header class="hero"><div class="w"><p>Trường Đại học Giáo dục · Khoa Quản trị chất lượng</p>
+<h1>Trạm Kỹ năng (Skill Station)</h1>
+<p>Biết mình đang ở đâu về giao tiếp, tư duy phản biện và giải quyết vấn đề, chỉ trong một chu kỳ 30 phút: thử thách mô phỏng công việc thật, chấm bằng rubric rõ ràng, phản hồi ngay tại chỗ.</p>
+<div class="chips"><span>50 sinh viên</span><span>5 chu kỳ</span><span>30 phút mỗi chu kỳ</span><span>Hồ sơ năng lực trong 7 ngày</span></div>
+<a class="btn" href="#dang-ky">Đăng ký ca tham gia</a><a class="btn o" href="#demo">Chạy thử một chu kỳ</a></div></header>
+<div class="w sec" id="van-de"><h2>Vì sao cần Trạm Kỹ năng?</h2>
+<p class="mute">Sinh viên ngành Quản trị chất lượng giáo dục cần cả kiến thức chuyên môn lẫn kỹ năng thực hành, nhưng cách đánh giá kỹ năng hiện nay còn ba hạn chế.</p>
+<div class="grid"><div class="card"><h3>Thiên về lý thuyết</h3><p>Biết khái niệm không đồng nghĩa với làm được trong tình huống thật.</p></div><div class="card"><h3>Thiếu công cụ đo khách quan</h3><p>Nhận xét chung chung, khó so sánh và khó biết nên cải thiện điều gì.</p></div><div class="card"><h3>Phản hồi đến muộn</h3><p>Khi nhận kết quả, ký ức về lúc thực hành đã phai.</p></div></div></div>
+<div class="w sec" id="cac-tram"><h2>Các trạm trải nghiệm</h2>
+<div class="grid"><div class="card"><span class="kk">A</span><h3>Thuyết phục và giao tiếp</h3><p>Xử lý tình huống bị từ chối trong 5 phút.</p></div><div class="card"><span class="kk">B</span><h3>Tư duy logic và phản biện</h3><p>Trình bày giải pháp cho một case study giáo dục trong 7 phút.</p></div><div class="card"><span class="kk">C</span><h3>Giải quyết tình huống và làm việc nhóm</h3><p>Phối hợp nhanh để giải mật mã hoặc xử lý khủng hoảng.</p></div><div class="card"><span class="kk">★</span><h3>Trạm Phản hồi</h3><p>Chuyên gia đối soát rubric, chỉ ra điểm mạnh và điểm cần cải thiện cho từng sinh viên.</p></div></div></div>
+<div class="w sec" id="lich"><h2>Lịch trình ngày 16/10/2027</h2>
+<p class="mute">Địa điểm: Phòng Lab Thực hành và Đánh giá Năng lực, Trường Đại học Giáo dục. Mang thẻ sinh viên hoặc mã QR khi check-in.</p>
+<div class="tw"><table><tr><th>Thời gian</th><th>Hoạt động</th></tr><tr><td>07:30–08:00</td><td>Kiểm tra kỹ thuật, họp nhanh Ban Tổ chức và người đánh giá</td></tr><tr><td>08:00–08:30</td><td>Chu kỳ 1 · Nhóm A (10 sinh viên)</td></tr><tr><td>08:35–09:05</td><td>Chu kỳ 2 · Nhóm B</td></tr><tr><td>09:10–09:40</td><td>Chu kỳ 3 · Nhóm C</td></tr><tr><td>09:45–10:15</td><td>Chu kỳ 4 · Nhóm D</td></tr><tr><td>10:20–10:50</td><td>Chu kỳ 5 · Nhóm E</td></tr><tr><td>10:50–11:30</td><td>Thu dọn, tổng hợp kết quả sơ bộ, họp rút kinh nghiệm</td></tr></table></div></div>
+<div class="w sec" id="dang-ky"><h2>Đăng ký ca tham gia</h2>
+<p class="mute">Hạn đăng ký: trước ngày diễn ra 2 ngày. Biểu mẫu dưới đây chỉ mô phỏng, không gửi dữ liệu đi đâu.</p>
+<div class="card"><label for="rn">Biệt danh</label><input id="rn" type="text" maxlength="20" placeholder="Ví dụ: SV1"><p></p><label for="rs">Chọn ca</label><select id="rs"></select>
+<p id="rm" aria-live="polite"></p><button id="rb">Đăng ký</button></div></div>
+<div class="w sec" id="du-toan"><h2>Dự toán kinh phí</h2>
+<div class="tw"><table><tr><th>Hạng mục</th><th>Thành tiền (đồng)</th></tr><tr><td>In ấn và truyền thông</td><td>1.400.000</td></tr><tr><td>Hậu cần và vận hành</td><td>1.800.000</td></tr><tr><td>Bồi dưỡng người đánh giá (4) và cộng tác viên (6)</td><td>2.900.000</td></tr><tr><td>Dự phòng phát sinh</td><td>500.000</td></tr><tr><th>Tổng cộng</th><th>6.600.000</th></tr></table></div>
+<p class="mute">Mục tiêu: tối thiểu 50 sinh viên hoàn thành, 100% nhận báo cáo cá nhân trong 7 ngày, ít nhất 85% đánh giá tốt hoặc rất tốt.</p></div>
+<div class="w sec" id="rui-ro"><h2>Quản trị rủi ro và bảo mật</h2>
+<div class="grid"><div class="card"><h3>Ít sinh viên đăng ký</h3><p>Nhắc lịch trước 2 ngày và 1 ngày; mở danh sách dự bị 15 người.</p></div><div class="card"><h3>Sự cố kỹ thuật</h3><p>Chuẩn bị 4G dự phòng và in sẵn toàn bộ rubric.</p></div><div class="card"><h3>Người đánh giá chấm lệch nhau</h3><p>Phiên căn chỉnh 30 phút trước giờ vận hành.</p></div><div class="card"><h3>Quá giờ chu kỳ</h3><p>Mỗi trạm có người bấm giờ và chuông nhắc trước 1 phút.</p></div></div>
+<p class="mute">Điểm và nhận xét là dữ liệu cá nhân, chỉ gửi đúng sinh viên; dữ liệu dùng cho nghiên cứu được mã hóa ẩn danh.</p></div>
+<main id="demo">
+<h2>Chạy thử một chu kỳ Trạm Kỹ năng</h2>
+<p class="mute">Mô phỏng đường đi của một sinh viên qua các trạm, từ check-in đến hồ sơ năng lực cá nhân. Dữ liệu chỉ nằm trong trang này và mất khi bạn tải lại.</p>
+<div class="track" id="track" aria-hidden="true"></div>
+<div id="view"></div>
+</main>
+<footer>Sản phẩm học phần Tư duy thiết kế (EAM2006) · Khoa Quản trị chất lượng, Trường Đại học Giáo dục · Tháng 12/2026<br>Trang mô phỏng phục vụ học tập, không thu thập dữ liệu cá nhân.</footer>
+<script>
+const SK=[
+ {id:'A',name:'Trạm A · Thuyết phục và giao tiếp',skill:'Giao tiếp',min:5,
+  scn:'Một đồng nghiệp từ chối tham gia dự án của bạn vì lịch bận. Hãy thuyết phục họ trong 5 phút.',
+  crit:['Nêu lập trường rõ ràng','Lắng nghe và đáp lại phản đối','Giọng điệu và thời gian'],
+  tip:['Nêu ý chính trong 1–2 câu trước khi giải thích.','Nhắc lại ý đối phương trước khi trả lời.','Tập nói đúng giờ với đồng hồ và giữ giọng bình tĩnh.']},
+ {id:'B',name:'Trạm B · Tư duy logic và phản biện',skill:'Tư duy phản biện',min:7,
+  scn:'Nhà trường dự định bỏ điểm danh để tăng tính tự chủ. Trình bày giải pháp và lập luận cho tình huống này trong 7 phút.',
+  crit:['Nêu giả định và bằng chứng','Xét hai phía của vấn đề','Kết luận có thể hành động'],
+  tip:['Viết rõ giả định của mình trước khi đưa kết luận.','Nêu ít nhất một lập luận trái chiều rồi phản biện nó.','Kết thúc bằng một việc cụ thể ai làm, khi nào.']},
+ {id:'C',name:'Trạm C · Giải quyết tình huống và làm việc nhóm',skill:'Giải quyết vấn đề',min:8,
+  scn:'Cả nhóm có 8 phút để giải mật mã gồm 4 manh mối, mỗi người giữ một manh mối. Hãy phối hợp để mở khóa.',
+  crit:['Phân vai và chia việc','Chia sẻ thông tin','Điều chỉnh khi bị kẹt'],
+  tip:['Dành 30 giây đầu để chia vai.','Đọc to manh mối của mình thay vì giữ lại.','Khi kẹt quá 2 phút, đổi cách tiếp cận hoặc đổi người.']},
+ {id:'D',name:'Trạm D · Quản lý thời gian (tùy chọn)',skill:'Quản lý thời gian',min:5,
+  scn:'Bạn có 6 việc và chỉ 5 phút. Sắp xếp thứ tự ưu tiên và giải thích.',
+  crit:['Xếp ưu tiên có tiêu chí','Ước lượng thời gian','Biết bỏ việc ít quan trọng'],
+  tip:['Chọn một tiêu chí (khẩn cấp, quan trọng) và áp dụng nhất quán.','Ghi thời gian dự kiến cho từng việc.','Thử nói rõ việc nào sẽ để lại.']}
+];
+const LV=['Đang hình thành','Cơ bản','Thành thạo','Nổi bật'];
+const FEEDBACK_MIN=10,CYCLE=30;
+const S={step:0,name:'',withD:false,scores:{},notes:{},spent:{},plan:'',fast:true};
+const $=s=>document.querySelector(s);
+const view=$('#view');
+const stations=()=>SK.filter(k=>k.id!=='D'||S.withD);
+const total=()=>stations().length+3; // checkin, stations, feedback, profile
+
+function track(){
+ const n=total();
+ $('#track').innerHTML=Array.from({length:n},(_,i)=>`<div class="${i<S.step?'on':i===S.step?'now':''}"></div>`).join('');
+}
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+let timer=null;
+function render(){
+ clearInterval(timer);track();
+ const st=stations();
+ if(S.step===0)checkin();
+ else if(S.step<=st.length)station(st[S.step-1]);
+ else if(S.step===st.length+1)feedback();
+ else profile();
+ if(window._r)$('#demo').scrollIntoView();window._r=1;
+}
+function checkin(){
+ const budget=stations().reduce((a,k)=>a+k.min,0)+FEEDBACK_MIN;
+ view.innerHTML=`<div class="card"><h2>Check-in</h2>
+ <p>Mỗi chu kỳ có 10 sinh viên và kéo dài 30 phút. Hãy nhập biệt danh để nhận hồ sơ (không dùng tên thật).</p>
+ <label for="nm">Biệt danh</label><input id="nm" type="text" maxlength="20" value="${S.name}" placeholder="Ví dụ: SV1">
+ <p class="row" style="margin-top:12px"><label><input type="checkbox" id="d" ${S.withD?'checked':''}> Thêm Trạm D (Quản lý thời gian)</label></p>
+ <p id="bud" class="${budget>CYCLE?'over':'ok'}" aria-live="polite">Ngân sách thời gian: ${budget} / ${CYCLE} phút ${budget>CYCLE?'– vượt chu kỳ, cần rút bớt trạm hoặc chạy song song.':'– vừa đủ.'}</p>
+ <button id="go">Bắt đầu Trạm A</button></div>`;
+ $('#d').onchange=e=>{S.withD=e.target.checked;checkin();track()};
+ $('#go').onclick=()=>{S.name=$('#nm').value.trim()||'SV1';S.step=1;render()};
+}
+function station(k){
+ const sc=S.scores[k.id]||(S.scores[k.id]=[0,0,0]);
+ let el=S.spent[k.id]||0,run=false;
+ view.innerHTML=`<div class="card"><h2>${k.name}</h2>
+ <p class="scn">${k.scn}</p>
+ <div class="row"><span class="clock" id="ck">${fmt(el)}</span><span class="mute">giới hạn ${k.min}:00</span>
+ <button class="ghost" id="st">Bắt đầu</button><label class="mute"><input type="checkbox" id="fs" ${S.fast?'checked':''}> Chạy nhanh ×30 để xem thử</label></div>
+ <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${k.min*60}"><i id="pb"></i></div>
+ <p id="bell" class="mute" aria-live="polite"></p></div>
+ <div class="card"><h2>Rubric của người đánh giá</h2><p class="mute">Chọn một mức cho mỗi tiêu chí.</p>
+ ${k.crit.map((c,i)=>`<fieldset><legend>${c}</legend><div class="lv">${LV.map((l,j)=>`<label><input type="radio" name="c${i}" value="${j+1}" ${sc[i]===j+1?'checked':''}>${l}</label>`).join('')}</div></fieldset>`).join('')}
+ <label for="ob">Tôi quan sát thấy…</label><textarea id="ob" rows="2" placeholder="Ghi một hành vi cụ thể, không nhận xét con người">${S.notes[k.id]||''}</textarea>
+ <p id="err" class="bad" aria-live="polite"></p>
+ <div class="row"><button id="nx">${S.step===stations().length?'Sang Trạm Phản hồi':'Trạm tiếp theo'}</button></div></div>`;
+ const tick=()=>{el+=S.fast?7.5:.25;S.spent[k.id]=el;$('#ck').textContent=fmt(el);$('#ck').className='clock'+(el>k.min*60?' over':'');
+  $('#pb').style.width=Math.min(100,el/(k.min*60)*100)+'%';
+  $('#bell').textContent=el>k.min*60?'Quá giờ: Timekeeper rung chuông kết thúc.':el>=(k.min-1)*60?'Chuông nhắc: còn 1 phút.':''};
+ $('#fs').onchange=e=>S.fast=e.target.checked;
+ $('#st').onclick=()=>{run=!run;$('#st').textContent=run?'Tạm dừng':'Tiếp tục';clearInterval(timer);if(run)timer=setInterval(tick,250)};
+ $('#nx').onclick=()=>{
+  const v=k.crit.map((_,i)=>+(document.querySelector(`input[name=c${i}]:checked`)||{}).value||0);
+  if(v.includes(0)){$('#err').textContent='Chọn mức cho cả '+k.crit.length+' tiêu chí trước khi sang trạm tiếp theo.';return}
+  S.scores[k.id]=v;S.notes[k.id]=$('#ob').value.trim();S.step++;render()};
+}
+function avg(k){const v=S.scores[k.id];return v.reduce((a,b)=>a+b,0)/v.length}
+function items(){const a=[];stations().forEach(k=>k.crit.forEach((c,i)=>a.push({k,c,i,v:S.scores[k.id][i]})));return a}
+function feedback(){
+ const it=items(),best=it.reduce((a,b)=>b.v>a.v?b:a),worst=it.reduce((a,b)=>b.v<a.v?b:a);
+ const vague=Object.values(S.notes).some(n=>n&&n.length<12);
+ view.innerHTML=`<div class="card"><h2>Trạm Phản hồi</h2>
+ <p>Chuyên gia đối chiếu rubric và tư vấn trực tiếp. Đây là bản tổng hợp từ điểm bạn vừa chấm.</p>
+ <p><span class="tag">Điểm mạnh</span> <b>${best.c}</b> (${best.k.skill}, mức ${LV[best.v-1]}).</p>
+ <p><span class="tag">Điểm cần cải thiện</span> <b>${worst.c}</b> (${worst.k.skill}, mức ${LV[worst.v-1]}).</p>
+ <p><span class="tag">Gợi ý</span> ${worst.k.tip[worst.i]}</p>
+ ${vague?'<p class="bad">Một ghi chú quan sát quá ngắn. Hãy quay lại ghi hành vi cụ thể để sinh viên biết cần sửa gì.</p>':''}
+ <label for="pl">Việc tôi sẽ thử trong 2 tuần tới</label>
+ <textarea id="pl" rows="2" placeholder="Một việc cụ thể, quan sát được">${S.plan}</textarea>
+ <p id="err" class="bad" aria-live="polite"></p>
+ <button id="nx">Xem hồ sơ năng lực</button></div>`;
+ $('#nx').onclick=()=>{S.plan=$('#pl').value.trim();if(S.plan.length<8){$('#err').textContent='Viết một việc cụ thể (ít nhất vài từ) để hoàn tất phản hồi.';return}S.step++;render()};
+}
+function radar(){
+ const st=stations(),n=st.length,R=90,cx=130,cy=120;
+ const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+ const ring=f=>st.map((_,i)=>pt(i,R*f).join(',')).join(' ');
+ const poly=st.map((k,i)=>pt(i,R*avg(k)/4).join(',')).join(' ');
+ return `<svg viewBox="0 0 260 240" role="img" aria-label="Biểu đồ mức kỹ năng">
+ ${[.25,.5,.75,1].map(f=>`<polygon points="${ring(f)}" fill="none" stroke="var(--line)"/>`).join('')}
+ ${st.map((_,i)=>`<line x1="${cx}" y1="${cy}" x2="${pt(i,R)[0]}" y2="${pt(i,R)[1]}" stroke="var(--line)"/>`).join('')}
+ <polygon points="${poly}" fill="var(--pri)" fill-opacity=".3" stroke="var(--pri)" stroke-width="2"/>
+ ${st.map((k,i)=>{const[x,y]=pt(i,R+22);return`<text x="${x}" y="${y}" text-anchor="middle" font-size="10" fill="var(--ink)">${k.skill}</text>`}).join('')}</svg>`;
+}
+function profile(){
+ const st=stations(),it=items(),best=it.reduce((a,b)=>b.v>a.v?b:a),worst=it.reduce((a,b)=>b.v<a.v?b:a);
+ const used=st.reduce((a,k)=>a+Math.max(k.min,0),0)+FEEDBACK_MIN;
+ const actual=st.reduce((a,k)=>a+(S.spent[k.id]||k.min*60)/60,0)+FEEDBACK_MIN;
+ const s1=actual<=CYCLE,s3=best.c&&worst.c&&S.plan.length>=8;
+ view.innerHTML=`<div class="card"><h2>Hồ sơ năng lực cá nhân của ${S.name}</h2>
+ ${radar()}
+ <table><tr><th>Kỹ năng</th><th>Mức trung bình</th></tr>${st.map(k=>`<tr><td>${k.skill}</td><td>${avg(k).toFixed(1)} / 4 · ${LV[Math.round(avg(k))-1]}</td></tr>`).join('')}</table>
+ <p><span class="tag">Điểm mạnh</span> ${best.c}</p>
+ <p><span class="tag">Cần cải thiện</span> ${worst.c}: ${worst.k.tip[worst.i]}</p>
+ <p><span class="tag">Việc sẽ thử</span> ${S.plan}</p>
+ <p class="mute">Trong thực tế, hồ sơ này được gửi qua email trong vòng 7 ngày và chỉ gửi cho đúng sinh viên.</p></div>
+ <div class="card"><h2>Đối chiếu với dấu hiệu thành công</h2>
+ <table>
+ <tr><td>S1 · Hoàn thành đủ trạm trong 30 phút</td><td class="${s1?'ok':'bad'}">${actual.toFixed(1)} phút ${s1?'đạt':'vượt chu kỳ'}</td></tr>
+ <tr><td>S2 · Phản hồi trực tiếp trong buổi</td><td class="ok">đạt</td></tr>
+ <tr><td>S3 · Nêu được điểm mạnh, điểm cần cải thiện, việc sẽ thử</td><td class="${s3?'ok':'bad'}">${s3?'đạt':'chưa đạt'}</td></tr>
+ <tr><td>S4 · Hài lòng ≥ 85%</td><td class="mute">cần khảo sát nhiều sinh viên</td></tr></table>
+ <p class="mute">Ngân sách thiết kế: ${used} phút. ${S.withD?'Có Trạm D nên dễ vượt giờ; hãy thử rút thời lượng một trạm.':'Thêm Trạm D ở bước Check-in để xem chu kỳ vượt 30 phút thế nào.'}</p>
+ <button id="rs">Chạy lại với sinh viên khác</button></div>`;
+ $('#rs').onclick=()=>{Object.assign(S,{step:0,scores:{},notes:{},spent:{},plan:'',name:''});render()};
+}
+const CA=['Chu kỳ 1 · 08:00–08:30','Chu kỳ 2 · 08:35–09:05','Chu kỳ 3 · 09:10–09:40','Chu kỳ 4 · 09:45–10:15','Chu kỳ 5 · 10:20–10:50'],taken=[6,4,3,2,1];
+function fillCa(){$('#rs').innerHTML=CA.map((c,i)=>`<option value="${i}" ${taken[i]>=10?'disabled':''}>${c} (còn ${10-taken[i]}/10 chỗ)</option>`).join('')}
+fillCa();
+$('#rb').onclick=()=>{const n=$('#rn').value.trim(),i=+$('#rs').value,m=$('#rm');
+ if(!n){m.className='bad';m.textContent='Nhập biệt danh để đăng ký.';return}
+ if(taken[i]>=10){m.className='bad';m.textContent='Ca này đã đủ chỗ, hãy chọn ca khác.';return}
+ taken[i]++;fillCa();m.className='ok';m.textContent='Đã đăng ký '+n+' vào '+CA[i]+'. Mã xác nhận: TKN-'+(100+taken.reduce((a,b)=>a+b,0)*7)+'.'};
+render();
+</script>
+</body>
+</html>
